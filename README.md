@@ -12,7 +12,7 @@ A drawing tool that combines identity with letter forms to create an individuali
 1. **Template.** Every letter starts as the same single-line capital: Hershey Roman Simplex, a vector font by A. V. Hershey (US Naval Weapons Laboratory, c. 1967, public domain). The fingerprint is the only thing that changes.
 2. **Snap.** Each letter's ends, joints and corners jump to the nearest ridge ending or split within a quarter of the letter's height. Ends prefer ridge endings and joints prefer splits. Points with nothing close enough stay where they are.
 3. **Swell.** Strokes get thicker where the print is crowded with ridge endings and splits, and thinner where it is sparse.
-4. **Bleed (Bold).** Ink fills a rounded version of the letter, then spreads outward along the ridges of the print but not across the gaps between them, the way ink soaks into paper.
+4. **Bleed.** Ink fills a rounded version of the letter, then spreads outward along the ridges of the print but not across the gaps between them, the way ink soaks into paper.
  
 ## How the tool reads a fingerprint
  
