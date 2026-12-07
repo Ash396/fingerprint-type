@@ -197,3 +197,7 @@ body:has(.idle:not(.hide)), body:has(.modal:not([hidden])) { overflow: hidden; }
 }
 .idle .lede { margin-bottom: 64px; }
 @media (max-height: 760px) { .idle .lede { margin-bottom: 40px; } }
+/* title on its own; the instruction sits right above the choices it describes */
+.idle h1.wordmark { margin-bottom: 64px; }
+.idle .lede { margin-bottom: 20px; }
+@media (max-height: 760px) { .idle h1.wordmark { margin-bottom: 40px; } .idle .lede { margin-bottom: 16px; } }
