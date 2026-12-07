@@ -184,3 +184,16 @@ body:has(.idle:not(.hide)), body:has(.modal:not([hidden])) { overflow: hidden; }
 .idle .fine { margin-top: 30px; }
 .idle h1.wordmark { margin: 0 0 18px; }
 .wordmark img { display: block; width: min(520px, 80vw); height: auto; margin: 0 auto; }
+/* start screen: content centred with more air, privacy line at the bottom */
+.idle { display: flex; }
+.idle-inner { flex: 1; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 24px 24px 28px; }
+.idle h1.wordmark { margin: auto 0 28px; }
+.idle .lede { margin: 0 0 44px; }
+.idle .samples { margin-bottom: 44px; }
+.idle .fine { margin: auto 0 0; padding-top: 40px; }
+@media (max-height: 760px) {
+  .idle h1.wordmark { margin-bottom: 20px; }
+  .idle .lede, .idle .samples { margin-bottom: 28px; }
+}
+.idle .lede { margin-bottom: 64px; }
+@media (max-height: 760px) { .idle .lede { margin-bottom: 40px; } }
