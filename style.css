@@ -180,3 +180,7 @@ button, input, select { font: inherit; color: inherit; }
 .modal { z-index: 20; }
 .scanner-status[hidden] { display: none; }
 body:has(.idle:not(.hide)), body:has(.modal:not([hidden])) { overflow: hidden; }   /* no page scroll behind the start screen */
+.idle .samples { margin-bottom: 30px; }
+.idle .fine { margin-top: 30px; }
+.idle h1.wordmark { margin: 0 0 18px; }
+.wordmark img { display: block; width: min(520px, 80vw); height: auto; margin: 0 auto; }
