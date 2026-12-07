@@ -5,8 +5,7 @@ A drawing tool that combines identity with letter forms to create an individuali
  
 *Vivian Guo · Ashley Lam
 4.053, MIT, Fall 2026*
- 
----
+
  
 ## The rules
  
