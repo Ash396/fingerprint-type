@@ -173,6 +173,10 @@ button, input, select { font: inherit; color: inherit; }
   .sample img { width: 64px; height: 64px; }
 }
 .bar { position: relative; z-index: 11; background: var(--paper); }
-.idle { padding-top: 48px; }
+.idle { top: 47px; padding: 0; }
+.idle h1 { margin-top: 22px; }
+.idle .lede { margin-bottom: 20px; color: var(--muted); }
+.idle .fine { margin-top: 18px; }
 .modal { z-index: 20; }
 .scanner-status[hidden] { display: none; }
+body:has(.idle:not(.hide)), body:has(.modal:not([hidden])) { overflow: hidden; }   /* no page scroll behind the start screen */

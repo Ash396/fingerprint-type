@@ -1,151 +1,243 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fingerprint Type</title>
-<meta name="description" content="Fingerprint Type: a tool that turns one fingerprint into a personal A–Z alphabet. 4.053, MIT.">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="bar">
-  <div class="brand"><span class="mark"></span>FINGERPRINT TYPE</div>
-  <div class="bar-right"><div class="status" id="status">CHOOSE A PRINT</div><button class="link" id="aboutBtn">ABOUT</button></div>
-</header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fingerprint Type</title>
+    <meta
+      name="description"
+      content="Fingerprint Type: a tool that turns one fingerprint into a personal A–Z alphabet. 4.053, MIT."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand"><span class="mark"></span>FINGERPRINT TYPE</div>
+      <div class="bar-right">
+        <div class="status" id="status">CHOOSE A PRINT</div>
+        <button class="link" id="aboutBtn">ABOUT</button>
+      </div>
+    </header>
 
-<main class="main" id="main">
-  <!-- left: the print -->
-  <section class="panel stage">
-    <div class="label">01 · SCAN</div>
-    <div class="print-wrap" id="printWrap">
-      <img id="scanImg" alt="">
-      <img id="ridgeImg" alt="">
-      <svg id="overlay" preserveAspectRatio="none"></svg>
-      <div class="scanbar" id="scanbar"></div>
-    </div>
-    <div class="counts">
-      <div><span class="k">RIDGE ENDINGS</span><span class="v" id="nEnd">0</span></div>
-      <div><span class="k">RIDGE SPLITS</span><span class="v" id="nSplit">0</span></div>
-      <div><span class="k">LETTERS</span><span class="v" id="nLet">0/26</span></div>
-    </div>
-  </section>
-
-  <!-- right: the form -->
-  <section class="panel form" id="formPanel">
-    <div class="label">02 · RECORD</div>
-    <div class="fields">
-      <label class="f wide"><span>LAST NAME</span><input id="last" maxlength="18" autocomplete="off"></label>
-      <label class="f wide"><span>FIRST NAME</span><input id="first" maxlength="18" autocomplete="off"></label>
-      <label class="f"><span>FINGER</span>
-        <select id="finger">
-          <option>R INDEX</option><option>R THUMB</option><option>R MIDDLE</option><option>R RING</option><option>R LITTLE</option>
-          <option>L INDEX</option><option>L THUMB</option><option>L MIDDLE</option><option>L RING</option><option>L LITTLE</option>
-        </select></label>
-      <label class="f"><span>DATE</span><input id="date" readonly></label>
-      <div class="f wide style">
-        <span>STYLE</span>
-        <div class="seg" role="radiogroup">
-          <button data-style="line" role="radio">LIGHT</button>
-          <button data-style="bubble" role="radio" class="on">BOLD</button>
+    <main class="main" id="main">
+      <!-- left: the print -->
+      <section class="panel stage">
+        <div class="label">01 · SCAN</div>
+        <div class="print-wrap" id="printWrap">
+          <img id="scanImg" alt="" />
+          <img id="ridgeImg" alt="" />
+          <svg id="overlay" preserveAspectRatio="none"></svg>
+          <div class="scanbar" id="scanbar"></div>
         </div>
-      </div>
-    </div>
-    <div class="label small">SIGNATURE</div>
-    <div class="preview" id="preview"></div>
-    <div class="actions">
-      <button class="btn primary" id="makeCard" disabled>MAKE MY CARD</button>
-      <button class="btn" id="restart">START OVER</button>
-    </div>
-  </section>
-
-  <!-- bottom: the alphabet -->
-  <section class="panel alpha">
-    <div class="label">03 · ALPHABET</div>
-    <div class="grid" id="grid"></div>
-  </section>
-</main>
-
-<!-- start screen -->
-<div class="idle" id="idle">
-  <div class="idle-inner">
-    <div class="rings"><span></span><span></span><span></span><span></span><span></span></div>
-    <h1>One fingerprint,<br>one alphabet</h1>
-    <p class="lede">Pick a sample print or upload a scan of your own. The tool finds the ridge endings and
-      splits in the print and bends 26 letters onto them.</p>
-    <div class="scanner-status" id="engineStatus" data-status="starting">Loading the tool…</div>
-    <p class="scan-error" id="scanError" hidden></p>
-    <div class="samples" id="samples">
-      <button class="sample" data-src="samples/sample_loop.png"><img src="samples/sample_loop.png" alt=""><span>LOOP</span></button>
-      <button class="sample" data-src="samples/sample_whorl.png"><img src="samples/sample_whorl.png" alt=""><span>WHORL</span></button>
-      <button class="sample" data-src="samples/sample_arch.png"><img src="samples/sample_arch.png" alt=""><span>ARCH</span></button>
-    </div>
-    <div class="idle-actions">
-      <label class="btn primary">UPLOAD A SCAN<input type="file" id="upload" accept="image/*" hidden></label>
-    </div>
-    <p class="fine">Use a fingerprint scanner image or a photo of an ink print, cropped close (dark ridges on white).<br>
-      Everything runs in your browser. Your fingerprint is never uploaded or saved.<br>
-      The tool takes about 20 seconds to load the first time.</p>
-  </div>
-</div>
-
-<!-- about -->
-<div class="modal" id="about" hidden>
-  <div class="about">
-    <button class="link close" id="aboutClose">CLOSE ✕</button>
-    <div class="label">ABOUT</div>
-    <h2>Fingerprint Type</h2>
-    <p>Everyone's fingerprint is different, so everyone gets a different alphabet. The tool reads the ridge
-      endings and splits in one print and uses them to draw a personal A–Z, in two styles: <b>Light</b>
-      (line) and <b>Bold</b> (ink).</p>
-    <div class="rules">
-      <div><span class="k">1 · TEMPLATE</span><p>Every letter starts as the same single-line capital
-        (Hershey Roman Simplex, A. V. Hershey, 1967).</p></div>
-      <div><span class="k">2 · SNAP</span><p>Each letter's ends, joints and corners jump to the nearest ridge
-        ending or split within a quarter of a letter's height. Ends prefer ridge endings; joints prefer splits.</p></div>
-      <div><span class="k">3 · SWELL</span><p>Strokes get thicker where the print is crowded with ridge
-        endings and splits, and thinner where it is calm.</p></div>
-      <div><span class="k">4 · BLEED</span><p>In Bold, ink fills a rounded letter, then spreads outward along
-        the ridges of the print, the way ink soaks into paper.</p></div>
-    </div>
-    <p>At the exhibition the tool runs with a live fingerprint scanner and prints a 4 × 6 in record card.
-      Here you can try it with a sample or your own scan, and download the same card.</p>
-    <p class="fine">Made by Vivian Guo and Ashley Lam for 4.053, MIT, Fall 2026.</p>
-  </div>
-</div>
-
-<!-- card -->
-<div class="modal" id="modal" hidden>
-  <div class="modal-inner">
-    <div class="card-view">
-      <img id="cardImg" alt="Your fingerprint type card">
-    </div>
-    <aside class="card-side">
-      <div class="label">04 · YOUR CARD</div>
-      <div class="side-step">
-        <span class="k">1 · CHOOSE A STYLE</span>
-        <div class="seg wide" id="cardStyle" role="radiogroup">
-          <button data-style="line" role="radio">LIGHT</button>
-          <button data-style="bubble" role="radio">BOLD</button>
+        <div class="counts">
+          <div>
+            <span class="k">RIDGE ENDINGS</span
+            ><span class="v" id="nEnd">0</span>
+          </div>
+          <div>
+            <span class="k">RIDGE SPLITS</span
+            ><span class="v" id="nSplit">0</span>
+          </div>
+          <div>
+            <span class="k">LETTERS</span><span class="v" id="nLet">0/26</span>
+          </div>
         </div>
-      </div>
-      <div class="side-step">
-        <span class="k">2 · PRINT IT</span>
-        <button class="btn primary block" id="printCard">PRINT THIS CARD</button>
-        <p class="hint">Opens a 4 × 6 in PDF (landscape). Print at <b>actual size</b> on 4 × 6 card or photo paper.</p>
-      </div>
-      <div class="side-step">
-        <span class="k">MORE OPTIONS</span>
-        <button class="link" id="printSheet">Print Light + Bold on one letter page →</button>
-        <a class="link" id="downloadCard" download="fingerprint-type-card.png">Download image (PNG) →</a>
-      </div>
-      <div class="side-end">
-        <button class="btn block" id="closeCard">TRY ANOTHER PRINT</button>
-        <button class="link center" id="backCard">← Back to edit name or alphabet</button>
-      </div>
-    </aside>
-  </div>
-</div>
+      </section>
 
-<script src="app.js"></script>
-</body>
+      <!-- right: the form -->
+      <section class="panel form" id="formPanel">
+        <div class="label">02 · RECORD</div>
+        <div class="fields">
+          <label class="f wide"
+            ><span>LAST NAME</span
+            ><input id="last" maxlength="18" autocomplete="off"
+          /></label>
+          <label class="f wide"
+            ><span>FIRST NAME</span
+            ><input id="first" maxlength="18" autocomplete="off"
+          /></label>
+          <label class="f"
+            ><span>FINGER</span>
+            <select id="finger">
+              <option>R INDEX</option>
+              <option>R THUMB</option>
+              <option>R MIDDLE</option>
+              <option>R RING</option>
+              <option>R LITTLE</option>
+              <option>L INDEX</option>
+              <option>L THUMB</option>
+              <option>L MIDDLE</option>
+              <option>L RING</option>
+              <option>L LITTLE</option>
+            </select></label
+          >
+          <label class="f"><span>DATE</span><input id="date" readonly /></label>
+          <div class="f wide style">
+            <span>STYLE</span>
+            <div class="seg" role="radiogroup">
+              <button data-style="line" role="radio">LIGHT</button>
+              <button data-style="bubble" role="radio" class="on">BOLD</button>
+            </div>
+          </div>
+        </div>
+        <div class="label small">SIGNATURE</div>
+        <div class="preview" id="preview"></div>
+        <div class="actions">
+          <button class="btn primary" id="makeCard" disabled>
+            MAKE MY CARD
+          </button>
+          <button class="btn" id="restart">START OVER</button>
+        </div>
+      </section>
+
+      <!-- bottom: the alphabet -->
+      <section class="panel alpha">
+        <div class="label">03 · ALPHABET</div>
+        <div class="grid" id="grid"></div>
+      </section>
+    </main>
+
+    <!-- start screen -->
+    <div class="idle" id="idle">
+      <div class="idle-inner">
+        <div class="rings">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <h1>One fingerprint,<br />one alphabet</h1>
+        <p class="lede">Pick a print to make your own A–Z.</p>
+        <div class="scanner-status" id="engineStatus" data-status="starting">
+          Loading the tool…
+        </div>
+        <p class="scan-error" id="scanError" hidden></p>
+        <div class="samples" id="samples">
+          <button class="sample" data-src="samples/sample_loop.png">
+            <img src="samples/sample_loop.png" alt="" /><span>LOOP</span>
+          </button>
+          <button class="sample" data-src="samples/sample_whorl.png">
+            <img src="samples/sample_whorl.png" alt="" /><span>WHORL</span>
+          </button>
+          <button class="sample" data-src="samples/sample_arch.png">
+            <img src="samples/sample_arch.png" alt="" /><span>ARCH</span>
+          </button>
+        </div>
+        <div class="idle-actions">
+          <label
+            class="btn primary"
+            title="A scanner image or a photo of an ink print, cropped close"
+            >UPLOAD A SCAN<input
+              type="file"
+              id="upload"
+              accept="image/*"
+              hidden
+          /></label>
+        </div>
+        <p class="fine">
+          Runs in your browser. Your fingerprint is never uploaded or saved.
+        </p>
+      </div>
+    </div>
+
+    <!-- about -->
+    <div class="modal" id="about" hidden>
+      <div class="about">
+        <button class="link close" id="aboutClose">CLOSE ✕</button>
+        <div class="label">ABOUT</div>
+        <h2>Fingerprint Type</h2>
+        <p>
+          Everyone's fingerprint is different, so everyone gets a different
+          alphabet. The tool reads the ridge endings and splits in one print and
+          uses them to draw a personal A–Z, in two styles: <b>Light</b> (line)
+          and <b>Bold</b> (ink).
+        </p>
+        <div class="rules">
+          <div>
+            <span class="k">1 · TEMPLATE</span>
+            <p>
+              Every letter starts as the same single-line capital (Hershey Roman
+              Simplex, A. V. Hershey, 1967).
+            </p>
+          </div>
+          <div>
+            <span class="k">2 · SNAP</span>
+            <p>
+              Each letter's ends, joints and corners jump to the nearest ridge
+              ending or split within a quarter of a letter's height. Ends prefer
+              ridge endings; joints prefer splits.
+            </p>
+          </div>
+          <div>
+            <span class="k">3 · SWELL</span>
+            <p>
+              Strokes get thicker where the print is crowded with ridge endings
+              and splits, and thinner where it is sparse.
+            </p>
+          </div>
+          <div>
+            <span class="k">4 · BLEED</span>
+            <p>
+              In Bold, ink fills a rounded letter, then spreads outward along
+              the ridges of the print, the way ink soaks into paper.
+            </p>
+          </div>
+        </div>
+        <p>
+          At the exhibition the tool runs with a live fingerprint scanner and
+          prints a 4 × 6 in record card. Here you can try it with a sample or
+          your own scan, and download the same card.
+        </p>
+        <p class="fine">
+          Made by Vivian Guo and Ashley Lam for 4.053, MIT, Fall 2026.
+        </p>
+      </div>
+    </div>
+
+    <!-- card -->
+    <div class="modal" id="modal" hidden>
+      <div class="modal-inner">
+        <div class="card-view">
+          <img id="cardImg" alt="Your fingerprint type card" />
+        </div>
+        <aside class="card-side">
+          <div class="label">04 · YOUR CARD</div>
+          <div class="side-step">
+            <span class="k">1 · CHOOSE A STYLE</span>
+            <div class="seg wide" id="cardStyle" role="radiogroup">
+              <button data-style="line" role="radio">LIGHT</button>
+              <button data-style="bubble" role="radio">BOLD</button>
+            </div>
+          </div>
+          <div class="side-step">
+            <span class="k">2 · PRINT IT</span>
+            <button class="btn primary block" id="printCard">
+              PRINT THIS CARD
+            </button>
+            <p class="hint">
+              Opens a 4 × 6 in PDF (landscape). Print at <b>actual size</b> on 4
+              × 6 card or photo paper.
+            </p>
+          </div>
+          <div class="side-step">
+            <span class="k">MORE OPTIONS</span>
+            <button class="link" id="printSheet">
+              Print Light + Bold on one letter page →
+            </button>
+            <a
+              class="link"
+              id="downloadCard"
+              download="fingerprint-type-card.png"
+              >Download image (PNG) →</a
+            >
+          </div>
+          <div class="side-end">
+            <button class="btn block" id="closeCard">TRY ANOTHER PRINT</button>
+            <button class="link center" id="backCard">
+              ← Back to edit name or alphabet
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
 </html>
