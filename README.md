@@ -1,38 +1,43 @@
-# Fingerprint Type (web version)
-
-Vivian Guo · Ashley Lam · 4.053, MIT, Fall 2026
-
-The same letter engine as the exhibition app (`py/engine.py`, `py/card.py`), running entirely in the
-visitor's browser with Pyodide. No server, and no fingerprint ever leaves the visitor's computer.
-
-```
-index.html, style.css, app.js   the page
-worker.js                       loads Pyodide + the Python engine in the background
-py/                             engine.py, card.py, api.py, hershey_futural.json
-samples/                        three synthetic prints (no real person's fingerprint)
-```
-
-## Put it on GitHub Pages
-1. New **public** repo (e.g. `fingerprint-type`), with a README.
-2. Add file → Upload files → drag in **everything in this folder** (index.html at the top level,
-   plus the `py` and `samples` folders) → Commit changes.
-3. Settings → Pages → Source: Deploy from a branch → Branch `main`, folder `/ (root)` → Save.
-4. After 1–2 minutes the site is live at `https://USERNAME.github.io/fingerprint-type/`.
-
-Pyodide itself loads from the jsDelivr CDN (set at the top of worker.js), so you don't upload it.
-
-## Test on your own computer first
-Opening index.html by double-clicking won't work (browsers block the background worker on file://).
-Instead, in this folder:
-
-    Windows:  py -m http.server 8000
-    Mac:      python3 -m http.server 8000
-
-then open http://localhost:8000 . Ctrl+C stops it.
-
-## Updating the engine
-If you change engine.py or card.py in the exhibition app, copy the new file into `py/` and upload it again.
-Hard-refresh (Ctrl+Shift+R) to see the change.
-
-## Don't upload
-Your own fingerprint scans, the envelope print, or a `.venv` folder: the repo is public.
+# Fingerprint Type
+ 
+**One fingerprint, one alphabet.**
+Try it: **[Website](http://tinyurl.com/fingerprint-type)**
+ 
+Fingerprint Type is a tool for drawing letters. You give it one fingerprint, and it finds the ridge endings and ridge splits in that print and bends 26 capital letters onto them. Everyone's print is different, so everyone gets their own A–Z. It comes in two styles: **Light** (line) and **Bold** (ink spreading along the ridges).
+ 
+At the exhibition, visitors press a finger on a fingerprint scanner, watch their alphabet form, and leave with a printed 4 × 6 in "fingerprint record card" that works as a type specimen. On this site you can pick a sample print or upload your own scan and download the same card.
+ 
+*Vivian Guo · Ashley Lam
+4.053, MIT, Fall 2026*
+ 
+---
+ 
+## The rules
+ 
+1. **Template.** Every letter starts as the same single-line capital: Hershey Roman Simplex, a vector font by A. V. Hershey (US Naval Weapons Laboratory, c. 1967, public domain). The fingerprint is the only thing that changes.
+2. **Snap.** Each letter's ends, joints and corners jump to the nearest ridge ending or split within a quarter of the letter's height. Ends prefer ridge endings and joints prefer splits. Points with nothing close enough stay where they are.
+3. **Swell.** Strokes get thicker where the print is crowded with ridge endings and splits, and thinner where it is sparse.
+4. **Bleed (Bold).** Ink fills a rounded version of the letter, then spreads outward along the ridges of the print but not across the gaps between them, the way ink soaks into paper.
+ 
+## How the tool reads a fingerprint
+ 
+1. It scales the print so the ridges are a standard distance apart.
+2. It finds where the finger is, cleans up smudges and gaps along the ridge direction, and turns the image into clean black ridges.
+3. It thins every ridge to a one-pixel line and checks each point. A line that stops is a **ridge ending**. A line that branches is a **ridge split**. Points near the edge of the finger are ignored, since those are usually just the edge of the scan.
+4. It places the letters in the largest circle that fits inside the print and applies the rules above.
+ 
+## Privacy
+ 
+Everything runs in your browser. Your fingerprint is never uploaded, sent anywhere, or saved, and closing the page erases it. The sample prints on this site are computer-generated and don't belong to anyone.
+ 
+## What's in this repository
+ 
+| File | What it does |
+| --- | --- |
+| `index.html`, `style.css`, `app.js` | The page and its animations |
+| `worker.js` | Runs the Python engine in the browser using [Pyodide](https://pyodide.org) |
+| `py/engine.py` | Reads the print, finds ridge endings and splits, and builds the letters |
+| `py/card.py` | Draws the 4 × 6 in record card (PNG and PDF) |
+| `py/hershey_futural.json` | The Hershey Roman Simplex letter strokes |
+| `samples/` | Three synthetic sample prints: loop, whorl and arch |
+ 
