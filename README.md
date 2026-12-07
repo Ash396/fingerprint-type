@@ -1,11 +1,7 @@
 # Fingerprint Type
- 
-**One fingerprint, one alphabet.**
 Try it: **[Website](http://tinyurl.com/fingerprint-type)**
  
-Fingerprint Type is a tool for drawing letters. You give it one fingerprint, and it finds the ridge endings and ridge splits in that print and bends 26 capital letters onto them. Everyone's print is different, so everyone gets their own A–Z. It comes in two styles: **Light** (line) and **Bold** (ink spreading along the ridges).
- 
-At the exhibition, visitors press a finger on a fingerprint scanner, watch their alphabet form, and leave with a printed 4 × 6 in "fingerprint record card" that works as a type specimen. On this site you can pick a sample print or upload your own scan and download the same card.
+A drawing tool that combines identity with letter forms to create an individualized type specimen based on the fingerprint of each user. 
  
 *Vivian Guo · Ashley Lam
 4.053, MIT, Fall 2026*
